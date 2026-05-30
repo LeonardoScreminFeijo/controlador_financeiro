@@ -148,6 +148,27 @@ Usar as skills abaixo sempre que o contexto se aplicar — elas garantem padrõe
 
 ---
 
+## Convenção de Branches
+
+- Branch principal de desenvolvimento: `dev`
+- `master` é exclusivo para releases aprovados (merge de `dev` → `master`)
+- **Nunca commitar direto em `dev` ou `master`** — sempre criar sub-branch a partir de `dev`
+
+| Prefixo | Uso | Exemplo |
+|---|---|---|
+| `feat/` | Nova funcionalidade | `feat/pdf-import` |
+| `bugfix/` | Correção de bug | `bugfix/date-range-april` |
+| `refactor/` | Refatoração sem nova feature | `refactor/transaction-repository` |
+| `chore/` | Tarefas de manutenção (deps, config) | `chore/update-dependencies` |
+
+**Fluxo:**
+1. `git checkout dev && git pull`
+2. `git checkout -b feat/nome-da-feature`
+3. Desenvolver e commitar na sub-branch
+4. Abrir PR: sub-branch → `dev`
+
+---
+
 ## Fases de Implementação
 
 ### ✅ Fase 1 — Base
